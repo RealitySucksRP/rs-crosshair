@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>RS Crosshair</title>
+</head>
+<body>
+  <!-- On-screen reticle. app.js injects the active style's layer markup. -->
+  <span id="crosshair" class="reticle-shell style-dot"></span>
+  <span id="hitmarker" aria-hidden="true"><span class="hm a"></span><span class="hm b"></span><span class="hm c"></span><span class="hm d"></span></span>
+  <div id="killmarker" aria-hidden="true"></div>
+
+  <div id="menu" aria-hidden="true">
+    <div class="builder-panel">
+      <div class="panel-bg" aria-hidden="true"></div>
+      <div class="panel-glow" aria-hidden="true"></div>
+      <div class="hud-corners" aria-hidden="true"></div>
+
+      <div class="panel-header">
+        <span class="brand-crosshair" aria-hidden="true">
+          <span class="brand-ring brand-ring-outer"></span>
+          <span class="brand-ring brand-ring-inner"></span>
+          <span class="brand-axis brand-axis-h"></span>
+          <span class="brand-axis brand-axis-v"></span>
+          <span class="brand-dot"></span>
+          <span class="brand-sweep"></span>
+        </span>
+        <div class="title-wrap">
+          <p class="kicker">REALITY SUCKS RP</p>
+          <h1>Crosshair Builder</h1>
+          <p>Reticle · size · opacity · color — auto-applies. Red flash on live targets.</p>
+        </div>
+        <button id="closeBtn" class="icon-btn" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div class="preview-box">
+        <span class="preview-label">Live Preview · Click to test red</span>
+        <span class="preview-number top">12</span>
+        <span class="preview-number right">3</span>
+        <span class="preview-number bottom">6</span>
+        <span class="preview-number left">9</span>
+        <div class="scanner-ring scanner-ring-one"></div>
+        <div class="scanner-ring scanner-ring-two"></div>
+        <div class="scanner-cross scanner-h"></div>
+        <div class="scanner-cross scanner-v"></div>
+        <span id="menuPreview" class="reticle-shell menu-preview style-dot"></span>
+      </div>
+
+      <div class="adjust-panel">
+        <div class="adjust">
+          <span class="adjust-label">Size</span>
+          <button class="step-btn" type="button" data-adjust="size" data-dir="-1" aria-label="Decrease size">−</button>
+          <input id="sizeSlider" class="slider" type="range" min="0.5" max="2" step="0.05" value="1" />
+          <button class="step-btn" type="button" data-adjust="size" data-dir="1" aria-label="Increase size">+</button>
+          <span id="sizeValue" class="adjust-value">100%</span>
+        </div>
+        <div class="adjust">
+          <span class="adjust-label">Opacity</span>
+          <button class="step-btn" type="button" data-adjust="opacity" data-dir="-1" aria-label="Decrease opacity">−</button>
+          <input id="opacitySlider" class="slider" type="range" min="0.2" max="1" step="0.05" value="1" />
+          <button class="step-btn" type="button" data-adjust="opacity" data-dir="1" aria-label="Increase opacity">+</button>
+          <span id="opacityValue" class="adjust-value">100%</span>
+        </div>
+      </div>
+
+      <div class="color-panel">
+        <div id="colorWheel" class="color-wheel" title="Drag to pick a color">
+          <span id="colorMarker" class="color-marker"></span>
+        </div>
+        <div class="color-side">
+          <div class="color-head">
+            <span class="adjust-label">Color</span>
+            <span id="colorChip" class="color-chip"></span>
+            <span id="colorValue" class="color-hex">#FFFFFF</span>
+            <button id="colorReset" class="step-btn color-reset" type="button">Reset</button>
+          </div>
+          <div class="swatch-row">
+            <button class="swatch" type="button" data-color="#ffffff" style="background:#ffffff" aria-label="White"></button>
+            <button class="swatch" type="button" data-color="#39ff6e" style="background:#39ff6e" aria-label="Green"></button>
+            <button class="swatch" type="button" data-color="#23e7ff" style="background:#23e7ff" aria-label="Cyan"></button>
+            <button class="swatch" type="button" data-color="#ffe945" style="background:#ffe945" aria-label="Yellow"></button>
+            <button class="swatch" type="button" data-color="#ff8b16" style="background:#ff8b16" aria-label="Orange"></button>
+            <button class="swatch" type="button" data-color="#ff4dd8" style="background:#ff4dd8" aria-label="Pink"></button>
+            <button class="swatch" type="button" data-color="#9b6bff" style="background:#9b6bff" aria-label="Purple"></button>
+            <button class="swatch" type="button" data-color="#3b82ff" style="background:#3b82ff" aria-label="Blue"></button>
+          </div>
+          <p class="color-note">White center = default. Red flash stays automatic on live targets.</p>
+        </div>
+      </div>
+
+      <div class="profile-panel">
+        <div class="profile-head">
+          <span class="adjust-label">Profiles</span>
+          <span class="profile-note">5 saved setups · optional weapon binding</span>
+        </div>
+        <div class="profile-row">
+          <button class="profile-btn" type="button" data-profile="1">P1</button>
+          <button class="profile-btn" type="button" data-profile="2">P2</button>
+          <button class="profile-btn" type="button" data-profile="3">P3</button>
+          <button class="profile-btn" type="button" data-profile="4">P4</button>
+          <button class="profile-btn" type="button" data-profile="5">P5</button>
+        </div>
+        <div class="weapon-row">
+          <button id="bindWeaponBtn" class="mini-action" type="button">Bind Current Weapon</button>
+          <button id="unbindWeaponBtn" class="mini-action ghost" type="button">Unbind</button>
+          <span id="weaponStatus">No weapon profile bound for current weapon</span>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <input id="searchInput" class="search-input" type="text" maxlength="32" placeholder="Search reticles..." />
+        <div class="filter-tabs">
+          <button class="filter-tab active" type="button" data-filter="all">All</button>
+          <button class="filter-tab" type="button" data-filter="simple">Simple</button>
+          <button class="filter-tab" type="button" data-filter="tactical">Tactical</button>
+          <button class="filter-tab" type="button" data-filter="animated">Animated</button>
+          <button class="filter-tab" type="button" data-filter="classic">Classic</button>
+          <button class="filter-tab" type="button" data-filter="favorite">Favorites</button>
+        </div>
+      </div>
+
+      <!-- app.js builds one card per style here from the style registry. -->
+      <div id="choiceGrid" class="choice-grid"></div>
+      <div id="noResults" class="no-results">No matching reticles yet. Try another category or clear search.</div>
+
+      <div class="footer-actions">
+        <button id="saveBtn" class="save-btn" type="button">Save & Apply Crosshair</button>
+      </div>
+      <p class="hint">Saving auto-applies · /crosshair classic, dot, radar… · /crosshairprofile 1-5 · /crosshair off</p>
+    </div>
+  </div>
+
+<!-- Enhanced NUI scale shim; must load before app scripts. -->
+<script src="rs-uiscale.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
