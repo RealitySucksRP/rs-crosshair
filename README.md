@@ -1,6 +1,6 @@
 # RS Crosshair Builder
 
-![RS Crosshair Builder — Miami edition](docs/crosshair-hero.webp)
+![RS Crosshair Builder — Miami edition](docs/images/rs-release-cover.webp)
 
 **FREE | FULL SOURCE | NO ESCROW | GTA V LEGACY AND ENHANCED**
 
