@@ -4,7 +4,7 @@
 
 **FREE | FULL SOURCE | NO ESCROW | GTA V LEGACY AND ENHANCED**
 
-[Download ZIP](https://github.com/RealitySucksRP/rs-crosshair/releases/latest/download/rs-crosshair.zip) | [CFX Forum](https://forum.cfx.re/t/free-rs-crosshair-52-aiming-gun-dots-weapon-profiles-live-target-reticle-ads/5417785) | [Tebex store](https://reality-sucks-rp-webstore.tebex.io/) | [Website](https://realitysucksrp.github.io/) | [Discord](https://discord.gg/e9V3rPHySx) | [YouTube](https://www.youtube.com/@RealitySucksRP)
+[Download ZIP](https://github.com/RealitySucksRP/rs-crosshair/releases/latest/download/rs-crosshair.zip) | [CFX Forum](https://forum.cfx.re/t/free-rs-crosshair-52-aiming-gun-dots-weapon-profiles-live-target-reticle-ads/5417785) | [Tebex store](https://reality-sucks-rp-webstore.tebex.io/) | [Website](https://realitysucksrp.github.io/) | [Discord](https://discord.gg/e9V3rPHySx) | [YouTube](https://www.youtube.com/@RealitySucksRP) | [Free scripts](https://reality-sucks-rp-webstore.tebex.io/category/free-scripts) | [GitHub](https://github.com/RealitySucksRP/rs-crosshair)
 
 Release: 1.0.4
 
